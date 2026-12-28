@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trade With Pankaj</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at top,#073642,#03141c 70%);color:#fff;font-family:'DM Sans',sans-serif;padding:28px 14px;text-align:center}
+main{max-width:420px;margin:auto;background:#0a0d12;border:1px solid #14343d;border-radius:30px;padding:30px 20px}
+.photo{width:104px;height:104px;border-radius:50%;border:3px solid #22d3ee;box-shadow:0 0 28px #22d3ee88}
+h1{font-family:'Space Grotesk',sans-serif;color:#fde047;font-size:23px;margin:22px 0 16px;text-transform:uppercase}
+p{color:#c9ced4;line-height:1.5}
+.cta{display:block;margin:26px 0 24px;padding:18px 8px;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#10e6b0);color:#04161a;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 8px 30px #22d3ee33}
+li{list-style:none;text-align:left;text-transform:uppercase;font-weight:600;font-size:14px;background:#12181e;border:1px solid #14343d;border-radius:99px;padding:17px 18px;margin-bottom:12px}
+li::before{content:"\2713";border:1.5px solid;border-radius:50%;display:inline-block;width:17px;height:17px;line-height:14px;text-align:center;font-size:10px;margin-right:12px}
+.free{font-size:13px;margin-top:24px;text-transform:uppercase}
+#timer{margin-top:18px;color:#9aa4ad}
+#timer b{color:#22d3ee}
+footer{max-width:420px;margin:22px auto 0;font-size:12px;color:#8b969e;line-height:1.7}
+footer a{color:#22d3ee;font-weight:700}
+main{max-width:340px;padding:20px 16px;border-radius:24px}
+body{padding:14px 12px}
+.photo{width:80px;height:80px}
+h1{font-size:19px;margin:12px 0 8px}
+p{font-size:14px}
+.cta{margin:16px 0 14px;padding:13px 8px;font-size:15px}
+li{font-size:12px;padding:10px 14px;margin-bottom:8px}
+.free{margin-top:12px;font-size:11px}
+footer{margin-top:14px}
+.cta.busy::before{content:"";display:inline-block;width:14px;height:14px;margin-right:10px;border:2px solid #04161a;border-top-color:transparent;border-radius:50%;vertical-align:-2px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#box{max-width:340px;margin:14px auto 0;border:1px solid #1c3038;border-radius:20px;padding:18px}
+#box small{letter-spacing:4px;color:#8b969e}
+.row{display:flex;justify-content:center;align-items:center;gap:20px;margin:14px 0}
+#ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;background:radial-gradient(#03141c 61%,transparent 63%),conic-gradient(#22d3ee var(--p,0%),#1c3038 0)}
+#tick{color:#22d3ee;font-size:34px;visibility:hidden}
+#state{color:#fff;font-weight:700}
+#sub{color:#8b969e;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <img class="photo" src="photo.jpg" alt="Pankaj">
+  <h1>PANKAJ BHARDWAJ OFFICIAL_</h1>
+  <p>Get Daily Stock Market Updates, Market Analysis &amp; Trading Insights</p>
+  <a class="cta" id="join" href="#">🚀 JOIN FREE TELEGRAM</a>
+  <ul><li>Nifty 50 analysis</li><li>Bank Nifty updates</li><li>Stock market insights</li><li>Intraday market updates</li><li>Daily market levels</li></ul>
+  <p class="free">📊 Free market updates</p>
+</main>
+<section id="box" aria-live="polite">
+  <small>⏱ COUNTDOWN</small>
+  <div class="row"><div id="ring"></div><span id="tick">✓</span></div>
+  <p id="state">Please wait</p>
+  <p id="sub"></p>
+</section>
+<footer>
+  <p>Investments in the securities market are subject to market risks. Content is for education only, not investment advice.</p>
+  Ad managed by <a id="agency" href="#" target="_blank" rel="noopener">Adsbig Agency</a>
+</footer>
+<script>
+// ===== SIRF YAHAN CHANGE KARO =====
+const REDIRECT_URL = "";      // Telegram ya website link, e.g. "https://t.me/yourchannel"
+const AGENCY_URL   = "";      // Adsbig Agency website link
+const AUTO_REDIRECT = true;   // false = sirf button click par khulega
+const SECONDS = 4;
+// ==================================
+
+const join = document.getElementById("join");
+const $ = id => document.getElementById(id);
+if (AGENCY_URL) $("agency").href = AGENCY_URL;
+let id;
+function go() {
+  if (REDIRECT_URL) location.href = REDIRECT_URL;
+}
+function start() {
+  clearInterval(id);
+  let left = SECONDS;
+  join.classList.add("busy");
+  $("tick").style.visibility = "hidden";
+  $("state").textContent = "Please wait";
+  const show = () => {
+    $("ring").textContent = left || "";
+    $("ring").style.setProperty("--p", (SECONDS - left) / SECONDS * 100 + "%");
+    $("sub").textContent = "Telegram opens in " + left + " sec";
+  };
+  show();
+  id = setInterval(() => {
+    left--;
+    show();
+    if (left > 0) return;
+    clearInterval(id);
+    join.classList.remove("busy");
+    $("tick").style.visibility = "visible";
+    $("state").textContent = "Countdown complete";
+    $("sub").textContent = "Opening Telegram…";
+    go();
+  }, 1000);
+}
+join.addEventListener("click", e => {
+  e.preventDefault();
+  start();
+  $("box").scrollIntoView({behavior: "smooth"});
+});
+if (AUTO_REDIRECT) start();
+</script>
+</body>
+</html>
